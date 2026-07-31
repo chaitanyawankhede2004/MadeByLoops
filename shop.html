@@ -1,0 +1,614 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'surface-container-low': '#fbf1f1',
+                        'surface-dim': '#e1d8d7',
+                        'secondary-fixed-dim': '#cec7a2',
+                        'surface-bright': '#fff8f7',
+                        'on-secondary-fixed': '#1f1c04',
+                        'secondary-fixed': '#eae3bc',
+                        'tertiary-fixed-dim': '#e3c0a0',
+                        'error': '#ba1a1a',
+                        'on-surface-variant': '#504444',
+                        'surface-container': '#f5eceb',
+                        'error-container': '#ffdad6',
+                        'on-surface': '#1f1b1b',
+                        'on-primary-container': '#734e4e',
+                        'on-primary-fixed': '#2f1314',
+                        'on-tertiary': '#ffffff',
+                        'inverse-on-surface': '#f8efee',
+                        'surface-variant': '#e9e0e0',
+                        'surface-container-high': '#efe6e5',
+                        'inverse-surface': '#342f2f',
+                        'on-background': '#1f1b1b',
+                        'on-error': '#ffffff',
+                        'on-tertiary-fixed': '#2a1704',
+                        'on-tertiary-fixed-variant': '#5a422a',
+                        'outline': '#827473',
+                        'surface-tint': '#7b5455',
+                        'on-secondary-container': '#686344',
+                        'surface-container-lowest': '#ffffff',
+                        'secondary-container': '#e8e0ba',
+                        'inverse-primary': '#ecbaba',
+                        'primary-container': '#f4c2c2',
+                        'on-primary': '#ffffff',
+                        'primary-fixed': '#ffdad9',
+                        'tertiary-fixed': '#ffdcbe',
+                        'outline-variant': '#d4c2c2',
+                        'tertiary-container': '#ecc8a8',
+                        'on-primary-fixed-variant': '#613d3e',
+                        'primary': '#7b5455',
+                        'surface-container-highest': '#e9e0e0',
+                        'secondary': '#635f40',
+                        'on-error-container': '#93000a',
+                        'tertiary': '#74593f',
+                        'on-secondary': '#ffffff',
+                        'on-secondary-fixed-variant': '#4b472b',
+                        'surface': '#fff8f7',
+                        'background': '#fff8f7',
+                        'on-tertiary-container': '#6d5239',
+                        'primary-fixed-dim': '#ecbaba'
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.25rem',
+                        'lg': '0.5rem',
+                        'xl': '0.75rem',
+                        'full': '9999px'
+                    },
+                    spacing: {
+                        'unit': '8px',
+                        'container-max': '1280px',
+                        'section-gap': '80px',
+                        'gutter': '24px',
+                        'margin-desktop': '64px',
+                        'margin-mobile': '20px'
+                    },
+                    fontFamily: {
+                        'body-md': ['Montserrat'],
+                        'display-lg': ['Playfair Display'],
+                        'body-lg': ['Montserrat'],
+                        'headline-md': ['Playfair Display'],
+                        'label-sm': ['Montserrat'],
+                        'label-md': ['Montserrat'],
+                        'display-lg-mobile': ['Playfair Display'],
+                        'headline-sm': ['Playfair Display']
+                    },
+                    fontSize: {
+                        'body-md': ['16px', {
+                            lineHeight: '24px',
+                            fontWeight: '400'
+                        }],
+                        'display-lg': ['48px', {
+                            lineHeight: '56px',
+                            letterSpacing: '-0.02em',
+                            fontWeight: '700'
+                        }],
+                        'body-lg': ['18px', {
+                            lineHeight: '28px',
+                            fontWeight: '400'
+                        }],
+                        'headline-md': ['32px', {
+                            lineHeight: '40px',
+                            fontWeight: '600'
+                        }],
+                        'label-sm': ['12px', {
+                            lineHeight: '16px',
+                            fontWeight: '500'
+                        }],
+                        'label-md': ['14px', {
+                            lineHeight: '20px',
+                            letterSpacing: '0.05em',
+                            fontWeight: '600'
+                        }],
+                        'display-lg-mobile': ['32px', {
+                            lineHeight: '40px',
+                            fontWeight: '700'
+                        }],
+                        'headline-sm': ['24px', {
+                            lineHeight: '32px',
+                            fontWeight: '600'
+                        }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        @layer base {
+            body {
+                overscroll-behavior: none;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .pb-safe {
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            .pt-safe {
+                padding-top: env(safe-area-inset-top, 0px);
+            }
+        }
+        .menu-overlay {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu-hidden {
+            transform: translateX(-100%);
+        }
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(123,84,85,0.05)]">
+<div class="h-16 px-margin-mobile flex items-center justify-between">
+<button class="w-11 h-11 flex items-center justify-center text-primary" onclick="document.getElementById('side-menu').classList.toggle('menu-hidden')">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary">MadeByLoops</h1>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</header>
+<div class="fixed inset-0 z-[60] bg-black/20 backdrop-blur-sm menu-overlay menu-hidden" id="side-menu" onclick="this.classList.add('menu-hidden')">
+<nav class="w-4/5 h-full bg-surface shadow-xl p-8 flex flex-col gap-8" onclick="event.stopPropagation()">
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-sm text-primary">Menu</span>
+<button class="text-on-surface-variant" onclick="document.getElementById('side-menu').classList.add('menu-hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-6">
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="home" href="index.html">Home</a>
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="shop" href="shop.html">Shop</a>
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="custom-orders" href="custom-orders.html">Custom Orders</a>
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="about" href="index.html">About</a>
+<a class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2" data-path="instagram" href="https://www.instagram.com/snehak_22/" target="_blank">Instagram <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+</nav>
+</div>
+<!-- Instagram Order Modal -->
+<div class="fixed inset-0 z-[100] hidden" id="order-modal">
+<div class="absolute inset-0 bg-black/40 backdrop-blur-sm modal-overlay" onclick="closeOrderModal()"></div>
+<div class="absolute bottom-0 w-full bg-surface rounded-t-[32px] p-8 modal-content pb-safe">
+<div class="w-12 h-1 bg-outline-variant rounded-full mx-auto mb-8"></div>
+<div class="flex flex-col items-center text-center gap-4 mb-8">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined text-3xl">shopping_cart_checkout</span>
+</div>
+<h3 class="font-headline-sm text-on-surface">Order via Instagram</h3>
+<p class="text-body-md text-on-surface-variant">You are being redirected to MadeByLoops on Instagram to place your order.</p>
+<div class="w-full bg-surface-container rounded-2xl p-4 mt-2 flex flex-col gap-1 border border-outline/10">
+<span class="font-label-md text-on-surface" id="modal-product-name">Product Name</span>
+<span class="text-label-sm text-primary" id="modal-product-code">MBL-000</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-md shadow-lg shadow-primary/20 flex items-center justify-center gap-2" onclick="redirectToInstagram()">
+                    Continue to Instagram <span class="material-symbols-outlined text-lg">open_in_new</span>
+</button>
+<button class="w-full bg-surface-container-highest text-on-surface py-4 rounded-xl font-label-md flex items-center justify-center gap-2" onclick="copyOrderMessage()">
+<span id="copy-text">Copy Order Message</span> <span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+<button class="w-full py-4 text-on-surface-variant font-label-md" onclick="closeOrderModal()">
+                    Cancel
+                </button>
+</div>
+</div>
+</div>
+<main class="pt-16 min-h-screen bg-surface">
+<div class="flex flex-col w-full">
+<!-- Header Section -->
+<section class="px-margin-mobile py-8 flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md text-primary">Our Collection</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">Every piece is uniquely handmade just for you.</p>
+</section>
+<!-- Category Filter: Horizontal Scroll -->
+<div class="w-full overflow-x-auto no-scrollbar pb-6 px-margin-mobile">
+<div class="flex gap-3 w-max">
+<button class="category-pill px-6 py-2.5 rounded-full bg-primary text-on-primary font-label-md transition-all duration-300 shadow-sm" data-category="All" onclick="filterProducts('All')">All</button>
+<button class="category-pill px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md transition-all duration-300" data-category="Keychains" onclick="filterProducts('Keychains')">Keychains</button>
+<button class="category-pill px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md transition-all duration-300" data-category="Bags" onclick="filterProducts('Bags')">Bags</button>
+<button class="category-pill px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md transition-all duration-300" data-category="Bunnies" onclick="filterProducts('Bunnies')">Bunnies</button>
+<button class="category-pill px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md transition-all duration-300" data-category="Flowers" onclick="filterProducts('Flowers')">Flowers</button>
+<button class="category-pill px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md transition-all duration-300" data-category="Spec Holders" onclick="filterProducts('Spec Holders')">Spec Holders</button>
+<button class="category-pill px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md transition-all duration-300" data-category="Wallets" onclick="filterProducts('Wallets')">Wallets</button>
+<button class="category-pill px-6 py-2.5 rounded-full bg-surface-container text-on-surface-variant font-label-md transition-all duration-300" data-category="Ornaments" onclick="filterProducts('Ornaments')">Ornaments</button>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="px-margin-mobile grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12" id="product-grid">
+<!-- Crochet Bag -->
+<div class="product-card flex flex-col group" data-cat="Bags &amp; Wallets">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-BAG">
+<img alt="Crochet Bag" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetBAg.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-BAG</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Bags &amp; Wallets</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Crochet Bag</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Crochet Bag', code: 'MBL-BAG'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Crochet Wallet -->
+<div class="product-card flex flex-col group" data-cat="Bags &amp; Wallets">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-WAL">
+<img alt="Crochet Wallet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetWallet.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-WAL</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Bags &amp; Wallets</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Crochet Wallet</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Crochet Wallet', code: 'MBL-WAL'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Sunflower Sling Bag -->
+<div class="product-card flex flex-col group" data-cat="Bags &amp; Wallets">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-SFL-BAG">
+<img alt="Sunflower Sling Bag" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/Sunflower SlingBag.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-SFL-BAG</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Bags &amp; Wallets</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Sunflower Sling Bag</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Sunflower Sling Bag', code: 'MBL-SFL-BAG'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Wallet Bunny -->
+<div class="product-card flex flex-col group" data-cat="Bags &amp; Wallets">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-WAL-BUN">
+<img alt="Wallet Bunny" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/crochetWalleetBunny.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-WAL-BUN</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Bags &amp; Wallets</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Wallet Bunny</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Wallet Bunny', code: 'MBL-WAL-BUN'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Crochet Bunny -->
+<div class="product-card flex flex-col group" data-cat="Toys &amp; Dolls">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-BUNNY">
+<img alt="Crochet Bunny" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetBunny.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-BUNNY</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Toys &amp; Dolls</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Crochet Bunny</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Crochet Bunny', code: 'MBL-BUNNY'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Reversible Crochet Doll -->
+<div class="product-card flex flex-col group" data-cat="Toys &amp; Dolls">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-REV-DOLL">
+<img alt="Reversible Crochet Doll" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/ReversableCrochetDoll.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-REV-DOLL</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Toys &amp; Dolls</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Reversible Crochet Doll</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Reversible Crochet Doll', code: 'MBL-REV-DOLL'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Chick With Sunflower -->
+<div class="product-card flex flex-col group" data-cat="Toys &amp; Dolls">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-CHICK">
+<img alt="Chick With Sunflower" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/Crochet_Chick_With_suflower.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-CHICK</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Toys &amp; Dolls</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Chick With Sunflower</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Chick With Sunflower', code: 'MBL-CHICK'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Daisy Keychain -->
+<div class="product-card flex flex-col group" data-cat="Keychains &amp; Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-DSY-KC">
+<img alt="Daisy Keychain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/DaisyKeychain.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-DSY-KC</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Keychains &amp; Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Daisy Keychain</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Daisy Keychain', code: 'MBL-DSY-KC'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Jersey Keychain -->
+<div class="product-card flex flex-col group" data-cat="Keychains &amp; Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-JRS-KC">
+<img alt="Jersey Keychain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetJerseyKeychain.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-JRS-KC</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Keychains &amp; Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Jersey Keychain</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Jersey Keychain', code: 'MBL-JRS-KC'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Tulip Keychain -->
+<div class="product-card flex flex-col group" data-cat="Keychains &amp; Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-TLP-KC">
+<img alt="Tulip Keychain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/TulipKeychain.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-TLP-KC</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Keychains &amp; Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Tulip Keychain</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Tulip Keychain', code: 'MBL-TLP-KC'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Spectacles Holder -->
+<div class="product-card flex flex-col group" data-cat="Keychains &amp; Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-SPC-HLD">
+<img alt="Spectacles Holder" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetSpectsHolder.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-SPC-HLD</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Keychains &amp; Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Spectacles Holder</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Spectacles Holder', code: 'MBL-SPC-HLD'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Sunflower Bouquet -->
+<div class="product-card flex flex-col group" data-cat="Botanicals &amp; Hair Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-SFL-BQT">
+<img alt="Sunflower Bouquet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetSunflower Bouqute.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-SFL-BQT</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Botanicals &amp; Hair Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Sunflower Bouquet</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Sunflower Bouquet', code: 'MBL-SFL-BQT'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Deadpool Flower -->
+<div class="product-card flex flex-col group" data-cat="Botanicals &amp; Hair Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-DP-FLW">
+<img alt="Deadpool Flower" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetDeadpoolFlower.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-DP-FLW</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Botanicals &amp; Hair Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Deadpool Flower</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Deadpool Flower', code: 'MBL-DP-FLW'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Bow Hair Clip -->
+<div class="product-card flex flex-col group" data-cat="Botanicals &amp; Hair Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-BOW-HC">
+<img alt="Bow Hair Clip" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetBowHairClip.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-BOW-HC</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Botanicals &amp; Hair Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Bow Hair Clip</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Bow Hair Clip', code: 'MBL-BOW-HC'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+<!-- Sunflower Hair Tie -->
+<div class="product-card flex flex-col group" data-cat="Botanicals &amp; Hair Accessories">
+<a class="relative overflow-hidden rounded-xl bg-surface-container aspect-[4/5] block" href="product.html?id=MBL-SFL-HT">
+<img alt="Sunflower Hair Tie" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/CrochetSunfloerHairTie.jpg"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="font-label-sm text-primary">MBL-SFL-HT</span>
+</div>
+</a>
+<div class="pt-5 flex flex-col">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-sm text-on-secondary-fixed-variant uppercase tracking-wider">Botanicals &amp; Hair Accessories</span>
+<h3 class="font-headline-sm text-on-surface mt-1">Sunflower Hair Tie</h3>
+</div>
+<div class="text-right">
+<div class="font-headline-sm text-primary">₹450</div>
+<div class="font-label-sm text-on-surface-variant line-through text-[12px]">₹500</div>
+</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors duration-300 flex items-center justify-center gap-2" onclick="openOrderModal('product', {name: 'Sunflower Hair Tie', code: 'MBL-SFL-HT'})">
+<span class="material-symbols-outlined text-[18px]">camera</span> Order on Instagram
+                </button>
+</div>
+</div>
+</div>
+<footer class="py-12 px-margin-mobile bg-surface-container flex flex-col items-center gap-4 mt-section-gap">
+<span class="font-headline-sm text-primary">MadeByLoops</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">camera</span>
+</div>
+<p class="text-label-sm text-on-surface-variant">© 2024 MadeByLoops. All rights reserved.</p>
+</footer>
+</div></main>
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-xl pb-safe shadow-[0_-1px_8px_rgba(123,84,85,0.05)]">
+<div class="h-16 flex justify-around items-center px-4 max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="index.html">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="shop.html">
+<span class="material-symbols-outlined text-[24px]">storefront</span>
+<span class="text-[10px] font-label-sm">Shop</span>
+</a>
+</div>
+</nav>
+</body></html>

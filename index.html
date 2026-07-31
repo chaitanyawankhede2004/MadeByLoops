@@ -1,0 +1,460 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'surface-container-low': '#fbf1f1',
+                        'surface-dim': '#e1d8d7',
+                        'secondary-fixed-dim': '#cec7a2',
+                        'surface-bright': '#fff8f7',
+                        'on-secondary-fixed': '#1f1c04',
+                        'secondary-fixed': '#eae3bc',
+                        'tertiary-fixed-dim': '#e3c0a0',
+                        'error': '#ba1a1a',
+                        'on-surface-variant': '#504444',
+                        'surface-container': '#f5eceb',
+                        'error-container': '#ffdad6',
+                        'on-surface': '#1f1b1b',
+                        'on-primary-container': '#734e4e',
+                        'on-primary-fixed': '#2f1314',
+                        'on-tertiary': '#ffffff',
+                        'inverse-on-surface': '#f8efee',
+                        'surface-variant': '#e9e0e0',
+                        'surface-container-high': '#efe6e5',
+                        'inverse-surface': '#342f2f',
+                        'on-background': '#1f1b1b',
+                        'on-error': '#ffffff',
+                        'on-tertiary-fixed': '#2a1704',
+                        'on-tertiary-fixed-variant': '#5a422a',
+                        'outline': '#827473',
+                        'surface-tint': '#7b5455',
+                        'on-secondary-container': '#686344',
+                        'surface-container-lowest': '#ffffff',
+                        'secondary-container': '#e8e0ba',
+                        'inverse-primary': '#ecbaba',
+                        'primary-container': '#f4c2c2',
+                        'on-primary': '#ffffff',
+                        'primary-fixed': '#ffdad9',
+                        'tertiary-fixed': '#ffdcbe',
+                        'outline-variant': '#d4c2c2',
+                        'tertiary-container': '#ecc8a8',
+                        'on-primary-fixed-variant': '#613d3e',
+                        'primary': '#7b5455',
+                        'surface-container-highest': '#e9e0e0',
+                        'secondary': '#635f40',
+                        'on-error-container': '#93000a',
+                        'tertiary': '#74593f',
+                        'on-secondary': '#ffffff',
+                        'on-secondary-fixed-variant': '#4b472b',
+                        'surface': '#fff8f7',
+                        'background': '#fff8f7',
+                        'on-tertiary-container': '#6d5239',
+                        'primary-fixed-dim': '#ecbaba'
+                    },
+                    borderRadius: {
+                        'DEFAULT': '0.25rem',
+                        'lg': '0.5rem',
+                        'xl': '0.75rem',
+                        'full': '9999px'
+                    },
+                    spacing: {
+                        'unit': '8px',
+                        'container-max': '1280px',
+                        'section-gap': '80px',
+                        'gutter': '24px',
+                        'margin-desktop': '64px',
+                        'margin-mobile': '20px'
+                    },
+                    fontFamily: {
+                        'body-md': ['Montserrat'],
+                        'display-lg': ['Playfair Display'],
+                        'body-lg': ['Montserrat'],
+                        'headline-md': ['Playfair Display'],
+                        'label-sm': ['Montserrat'],
+                        'label-md': ['Montserrat'],
+                        'display-lg-mobile': ['Playfair Display'],
+                        'headline-sm': ['Playfair Display']
+                    },
+                    fontSize: {
+                        'body-md': ['16px', {lineHeight: '24px', fontWeight: '400'}],
+                        'display-lg': ['48px', {lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700'}],
+                        'body-lg': ['18px', {lineHeight: '28px', fontWeight: '400'}],
+                        'headline-md': ['32px', {lineHeight: '40px', fontWeight: '600'}],
+                        'label-sm': ['12px', {lineHeight: '16px', fontWeight: '500'}],
+                        'label-md': ['14px', {lineHeight: '20px', letterSpacing: '0.05em', fontWeight: '600'}],
+                        'display-lg-mobile': ['32px', {lineHeight: '40px', fontWeight: '700'}],
+                        'headline-sm': ['24px', {lineHeight: '32px', fontWeight: '600'}]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        @layer base {
+            body {
+                overscroll-behavior: none;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .pb-safe {
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+            }
+            .pt-safe {
+                padding-top: env(safe-area-inset-top, 0px);
+            }
+        }
+        .menu-overlay {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu-hidden {
+            transform: translateX(-100%);
+        }
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .modal-hidden .modal-content {
+            transform: scale(0.95) translateY(10px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- Order Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center px-6 modal-hidden" id="order-modal">
+<div class="absolute inset-0 bg-on-background/40 backdrop-blur-sm" onclick="closeOrderModal()"></div>
+<div class="modal-content relative w-full max-w-md bg-surface-bright rounded-[2rem] overflow-hidden shadow-2xl">
+<div class="p-8 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-2xl bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">shopping_cart_checkout</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors" onclick="closeOrderModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div id="modal-content-area">
+<!-- Dynamic content injected here -->
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary text-on-primary py-4 rounded-2xl font-label-md text-label-md shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform flex items-center justify-center gap-2" id="modal-primary-btn" onclick="redirectToInstagram()">
+                        Go to Instagram <span class="material-symbols-outlined text-[20px]">open_in_new</span>
+</button>
+<button class="w-full py-3 text-on-surface-variant font-label-md text-label-sm" onclick="closeOrderModal()">
+                        Maybe later
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(123,84,85,0.05)]">
+<div class="h-16 px-margin-mobile flex items-center justify-between">
+<button class="w-11 h-11 flex items-center justify-center text-primary" onclick="document.getElementById('side-menu').classList.toggle('menu-hidden')">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary">MadeByLoops</h1>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</header>
+<div class="fixed inset-0 z-[60] bg-black/20 backdrop-blur-sm menu-overlay menu-hidden" id="side-menu" onclick="this.classList.add('menu-hidden')">
+<nav class="w-4/5 h-full bg-surface shadow-xl p-8 flex flex-col gap-8" onclick="event.stopPropagation()">
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-sm text-primary">Menu</span>
+<button class="text-on-surface-variant" onclick="document.getElementById('side-menu').classList.add('menu-hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-6">
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="home" href="index.html">Home</a>
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="shop" href="shop.html">Shop</a>
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="custom-orders" href="custom-orders.html">Custom Orders</a>
+<a class="font-headline-sm text-headline-sm text-on-surface" data-path="about" href="index.html">About</a>
+<a class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2" data-path="instagram" href="https://www.instagram.com/snehak_22/" target="_blank">Instagram <span class="material-symbols-outlined text-sm">open_in_new</span></a>
+</div>
+</nav>
+</div>
+<main class="pt-16 min-h-screen bg-surface">
+<div class="flex flex-col w-full overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile pt-8 pb-12 overflow-hidden">
+<div class="absolute top-0 right-0 -mr-16 -mt-8 opacity-20 pointer-events-none">
+<svg fill="none" height="240" viewbox="0 0 200 200" width="240" xmlns="http://www.w3.org/2000/svg">
+<path class="animate-[spin_20s_linear_infinite] origin-center" d="M100 20C60 20 20 60 20 100C20 140 60 180 100 180C140 180 180 140 180 100" stroke="#7b5455" stroke-dasharray="4 4" stroke-width="0.5"></path>
+<circle class="animate-[spin_15s_linear_infinite_reverse] origin-center" cx="100" cy="100" r="60" stroke="#7b5455" stroke-dasharray="2 6" stroke-width="0.5"></circle>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col gap-6">
+<div class="rounded-3xl overflow-hidden aspect-[4/5] shadow-xl relative group">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent z-10"></div>
+<img alt="Made By Loops Hero" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="./assets/images/Crochet_Chick_With_suflower.jpg"/>
+<div class="absolute bottom-6 left-6 z-20 right-6">
+<span class="inline-block px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md text-primary font-label-md text-label-sm mb-3">Spring Collection '24</span>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-white mb-2 leading-tight">Handmade with Love, One Loop at a Time.</h2>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            Thoughtfully crocheted pieces made to add a little warmth, color and personality to everyday moments.
+                        </p>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-md text-label-md shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+                                Explore Collection
+                            </button>
+<button class="w-full border-[1.5px] border-secondary text-secondary py-4 rounded-xl font-label-md text-label-md active:bg-secondary/5 transition-colors flex items-center justify-center gap-2" onclick="openOrderModal('general')">
+<span class="material-symbols-outlined text-[20px]">camera</span>
+                                Order on Instagram
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products -->
+<section class="flex flex-col gap-6 py-section-gap">
+<div class="px-margin-mobile flex justify-between items-end">
+<div>
+<span class="text-primary font-label-md text-label-sm tracking-widest uppercase">The Classics</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Featured Loops</h3>
+</div>
+<a class="text-primary font-label-md text-label-md flex items-center gap-1" href="shop.html">
+                        View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="flex overflow-x-auto pb-8 gap-4 px-margin-mobile snap-x snap-mandatory scrollbar-hide">
+<!-- Product 1 -->
+<div class="min-w-[280px] snap-start flex flex-col gap-3 group" onclick="openOrderModal('product', {name: 'Crochet Bunny', code: 'MBL-BUNNY'})">
+<div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm relative">
+<img alt="Crochet Bunny" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="./assets/images/CrochetBunny.jpg"/>
+<div class="absolute top-3 right-3">
+<button class="w-10 h-10 rounded-full bg-surface/80 backdrop-blur-sm flex items-center justify-center text-primary shadow-sm active:scale-90 transition-transform" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Toys &amp; Dolls</p>
+<h4 class="text-body-lg font-body-lg text-on-surface">Crochet Bunny</h4>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="min-w-[280px] snap-start flex flex-col gap-3 group" onclick="openOrderModal('product', {name: 'Sunflower Sling Bag', code: 'MBL-SFL-BAG'})">
+<div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm relative">
+<img alt="Sunflower Sling Bag" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="./assets/images/Sunflower SlingBag.jpg"/>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Bags &amp; Wallets</p>
+<h4 class="text-body-lg font-body-lg text-on-surface">Sunflower Sling Bag</h4>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="min-w-[280px] snap-start flex flex-col gap-3 group" onclick="openOrderModal('product', {name: 'Daisy Keychain', code: 'MBL-DSY-KC'})">
+<div class="aspect-[4/5] rounded-xl overflow-hidden bg-surface-container shadow-sm relative">
+<img alt="Daisy Keychain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="./assets/images/DaisyKeychain.jpg"/>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Accessories</p>
+<h4 class="text-body-lg font-body-lg text-on-surface">Daisy Keychain</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Brand Story -->
+<section class="bg-surface-container-low px-margin-mobile py-16 relative overflow-hidden">
+<div class="absolute left-0 bottom-0 opacity-10 pointer-events-none">
+<svg class="text-primary" fill="currentColor" height="150" viewbox="0 0 100 100" width="150">
+<circle cx="50" cy="110" fill="none" r="80" stroke="currentColor" stroke-width="0.5"></circle>
+<circle cx="50" cy="110" fill="none" r="60" stroke="currentColor" stroke-width="0.5"></circle>
+</svg>
+</div>
+<div class="flex flex-col gap-8 relative z-10">
+<div class="flex flex-col gap-4 text-center">
+<h3 class="font-headline-md text-headline-md text-primary italic">Slow Fashion, Soft Hearts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            At MadeByLoops, we believe beauty lies in the intentionality of every stitch. Each piece is hand-selected from the softest fibers and worked by hand over many hours. No two loops are identical—and that's the point.
+                        </p>
+</div>
+<div class="flex justify-center gap-6">
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface">Natural Fibers</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">volunteer_activism</span>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface">100% Handmade</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Instagram Preview -->
+<section class="py-section-gap flex flex-col gap-6">
+<div class="px-margin-mobile text-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Our Studio Diary</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Peek into the process on IG</p>
+</div>
+<div class="grid grid-cols-2 gap-2 px-margin-mobile">
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover" src="./assets/images/CrochetBAg.jpg"/>
+<div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover" src="./assets/images/CrochetDeadpoolFlower.jpg"/>
+<div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover" src="./assets/images/ReversableCrochetDoll.jpg"/>
+<div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover" src="./assets/images/CrochetBowHairClip.jpg"/>
+<div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<div class="px-margin-mobile mt-2">
+<button class="w-full bg-surface-container-high text-on-surface py-4 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 active:bg-surface-dim transition-colors" onclick="redirectToInstagram()">
+                        Follow @snehak_22
+                        <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+</div>
+</section>
+<!-- Custom Order CTA -->
+<section class="px-margin-mobile mb-12">
+<div class="bg-primary rounded-3xl p-8 flex flex-col gap-6 relative overflow-hidden shadow-2xl shadow-primary/20">
+<div class="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+<svg fill="white" viewbox="0 0 100 100">
+<circle cx="100" cy="0" fill="none" r="80" stroke="white" stroke-dasharray="10 10" stroke-width="4"></circle>
+</svg>
+</div>
+<div class="flex flex-col gap-2 relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-primary">Dreaming of something specific?</h3>
+<p class="font-body-md text-body-md text-on-primary/80">
+                            From custom color palettes to unique character designs, let's bring your vision to life together.
+                        </p>
+</div>
+<button class="w-fit bg-on-primary text-primary px-8 py-3 rounded-full font-label-md text-label-md shadow-lg active:scale-95 transition-transform relative z-10" onclick="openOrderModal('custom')">
+                        Request a Custom Order
+                    </button>
+</div>
+</section>
+</div>
+<footer class="py-12 px-margin-mobile bg-surface-container flex flex-col items-center gap-4 mt-section-gap">
+<span class="font-headline-sm text-primary">MadeByLoops</span>
+<div class="flex gap-4">
+<button onclick="redirectToInstagram()"><span class="material-symbols-outlined text-on-surface-variant">camera</span></button>
+</div>
+<p class="text-label-sm text-on-surface-variant">© 2024 MadeByLoops. All rights reserved.</p>
+</footer>
+</main>
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-xl pb-safe shadow-[0_-1px_8px_rgba(123,84,85,0.05)]">
+<div class="h-16 flex justify-around items-center px-4 max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-primary" href="index.html">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="shop.html">
+<span class="material-symbols-outlined text-[24px]">storefront</span>
+<span class="text-[10px] font-label-sm">Shop</span>
+</a>
+</div>
+</nav>
+<script>
+        const INSTAGRAM_USERNAME = 'snehak_22';
+        const modal = document.getElementById('order-modal');
+        const contentArea = document.getElementById('modal-content-area');
+        const primaryBtn = document.getElementById('modal-primary-btn');
+
+        function openOrderModal(type, data = {}) {
+            let content = '';
+            
+            if (type === 'custom') {
+                content = `
+                    <h3 class="font-headline-sm text-on-surface mb-2">Custom Creations</h3>
+                    <p class="text-body-md text-on-surface-variant">You'll be redirected to Instagram DMs to discuss your custom vision with us.</p>
+                `;
+            } else if (type === 'product') {
+                const message = `Hi! I'd like to order the ${data.name} (${data.code}).`;
+                content = `
+                    <h3 class="font-headline-sm text-on-surface mb-2">${data.name}</h3>
+                    <p class="text-label-sm font-label-sm text-primary uppercase tracking-widest mb-4">Code: ${data.code}</p>
+                    <div class="bg-surface-container p-4 rounded-2xl border border-outline-variant mb-6 relative group">
+                        <p class="text-body-md text-on-surface italic pr-8">"${message}"</p>
+                        <button onclick="copyToClipboard('${message}')" class="absolute top-4 right-4 text-primary active:scale-90 transition-transform">
+                            <span class="material-symbols-outlined text-[20px]">content_copy</span>
+                        </button>
+                        <div id="copy-toast" class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-background text-on-primary px-3 py-1 rounded-full text-label-sm opacity-0 transition-opacity pointer-events-none">Copied!</div>
+                    </div>
+                    <p class="text-label-sm text-on-surface-variant text-center">Copy the message above and paste it in our Instagram DM.</p>
+                `;
+            } else {
+                content = `
+                    <h3 class="font-headline-sm text-on-surface mb-2">Order via Instagram</h3>
+                    <p class="text-body-md text-on-surface-variant">We handle all our orders directly through Instagram DMs for a personal touch.</p>
+                `;
+            }
+
+            contentArea.innerHTML = content;
+            modal.classList.remove('modal-hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            modal.classList.add('modal-hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function redirectToInstagram() {
+            window.location.href = `https://ig.me/m/${INSTAGRAM_USERNAME}`;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2000);
+            });
+        }
+
+        // Existing carousel interaction
+        const carousel = document.querySelector('.snap-x');
+        if(carousel) {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            carousel.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - carousel.offsetLeft;
+                scrollLeft = carousel.scrollLeft;
+            });
+            carousel.addEventListener('mouseleave', () => {
+                isDown = false;
+            });
+            carousel.addEventListener('mouseup', () => {
+                isDown = false;
+            });
+            carousel.addEventListener('mousemove', (e) => {
+                if(!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - carousel.offsetLeft;
+                const walk = (x - startX) * 2;
+                carousel.scrollLeft = scrollLeft - walk;
+            });
+        }
+    </script>
+</body></html>
